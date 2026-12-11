@@ -56,16 +56,20 @@ function cekRuang(daftar, a, b) {
 }
 
 /* Pencarian utama: filter dulu, lalu hash map + binary search per ruang */
-function cariRuang(index, hari, jamMulai, durasi, filter = {}) {
+function cariRuang(index, hari, jamMulai, durasi, filter = {}, urutkan = 'terlama') {
   const a = jamMulai * 60, b = a + durasi * 60;
   if (a < JAM_BUKA || b > JAM_TUTUP) return [];
   const hasil = [];
   for (const r of RUANG) {
     if (filter.kapasitasMin && r.kapasitas < filter.kapasitasMin) continue;
     if (filter.jenis && r.jenis !== filter.jenis) continue;
+    if (filter.gedung && r.gedung !== filter.gedung) continue;
     const daftar = (index[r.id] && index[r.id][hari]) || [];
     const cek = cekRuang(daftar, a, b);
     if (cek.kosong) hasil.push({ ...r, sampai: cek.sampai });
+  }
+  if (urutkan === 'nama') {
+    return hasil.sort((x, y) => x.id.localeCompare(y.id, 'id', { numeric: true }));
   }
   return hasil.sort((x, y) => y.sampai - x.sampai); // kosong terlama dulu
 }
