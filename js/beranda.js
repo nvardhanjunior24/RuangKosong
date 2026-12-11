@@ -36,17 +36,44 @@ document.getElementById('form-cari').addEventListener('submit', (e) => {
   keHasil(state.hari, state.jam, state.durasi);
 });
 
-document.getElementById('btn-sekarang').addEventListener('click', () => {
-  const w = waktuSekarang();
-  const jamMulai = Math.floor(w.menit / 60);
-  keHasil(w.hari, jamMulai, 1);
-});
+const btnManual = document.getElementById('btn-manual');
+if (btnManual) {
+  btnManual.addEventListener('click', () => {
+    location.href = 'manual.html';
+  });
+}
 
-document.getElementById('btn-manual').addEventListener('click', () => {
-  const form = document.getElementById('form-cari');
-  form.scrollIntoView({ behavior: 'smooth' });
-  form.querySelector('.chip').focus();
-});
+const btnSekarang = document.getElementById('btn-sekarang');
+const sapaanEl = document.getElementById('sapaan');
+const infoSistem = infoWaktuSistem();
 
-const w = waktuSekarang();
-document.getElementById('sapaan').textContent = `Sekarang ${NAMA_HARI[w.hari]}, ${format(w.menit)}`;
+sapaanEl.textContent = `Sekarang ${infoSistem.namaHariAsli}, ${format(infoSistem.menitAsli)}`;
+
+if (!infoSistem.aktifAkademik) {
+  btnSekarang.disabled = true;
+  btnSekarang.setAttribute('aria-disabled', 'true');
+
+  let alasan = 'di luar jam kegiatan akademik (07.00–18.00)';
+  if (infoSistem.indeksHariKerja === null) {
+    alasan = `hari ${infoSistem.namaHariAsli} (tidak ada kegiatan akademik)`;
+  } else if (infoSistem.menitAsli >= JAM_TUTUP) {
+    alasan = 'sudah melewati pukul 18.00 (tidak ada kegiatan akademik)';
+  } else if (infoSistem.menitAsli < JAM_BUKA) {
+    alasan = 'belum memasuki pukul 07.00 (kegiatan akademik belum dimulai)';
+  }
+
+  let peringatanEl = document.getElementById('peringatan-akademik');
+  if (!peringatanEl) {
+    peringatanEl = buatEl('p', 'small galat');
+    peringatanEl.id = 'peringatan-akademik';
+    peringatanEl.setAttribute('role', 'status');
+    peringatanEl.style.marginTop = '4px';
+    sapaanEl.insertAdjacentElement('afterend', peringatanEl);
+  }
+  peringatanEl.textContent = `Saat ini ${alasan}. Fitur "Kosong Sekarang" dinonaktifkan; gunakan pencarian manual di samping.`;
+} else {
+  btnSekarang.addEventListener('click', () => {
+    const jamMulai = Math.min(Math.floor(infoSistem.menitAsli / 60), 17);
+    keHasil(infoSistem.indeksHariKerja, jamMulai, 1);
+  });
+}

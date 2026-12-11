@@ -52,13 +52,34 @@ function ambilLaporan() {
   ]);
 }
 
-/* Hari dan jam 'sekarang' dari jam komputer; di luar jam kuliah, pakai waktu demo */
+/* Baca waktu asli dari jam komputer tanpa memaksa ke waktu demo */
+function infoWaktuSistem() {
+  const d = new Date();
+  const hariAsli = d.getDay(); // 0 = Minggu, 1 = Senin ... 6 = Sabtu
+  const menitAsli = d.getHours() * 60 + d.getMinutes();
+  const namaHariAsli = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][hariAsli];
+  const indeksHariKerja = hariAsli >= 1 && hariAsli <= 5 ? hariAsli - 1 : null;
+  const dalamJamAkademik = menitAsli >= JAM_BUKA && menitAsli < JAM_TUTUP;
+  const aktifAkademik = indeksHariKerja !== null && dalamJamAkademik;
+
+  return {
+    hariAsli,
+    namaHariAsli,
+    menitAsli,
+    indeksHariKerja,
+    dalamJamAkademik,
+    aktifAkademik
+  };
+}
+
+/* Kompatibilitas pemanggil lama: tetap kembalikan hari & menit aktual */
 function waktuSekarang() {
-  const d = new Date(), hari = d.getDay() - 1, menit = d.getHours() * 60 + d.getMinutes();
-  if (hari < 0 || hari > 4 || menit < JAM_BUKA || menit >= JAM_TUTUP) {
-    return { hari: HARI_DEMO, menit: WAKTU_DEMO };
-  }
-  return { hari, menit };
+  const w = infoWaktuSistem();
+  return {
+    hari: w.indeksHariKerja ?? HARI_DEMO,
+    menit: w.menitAsli,
+    aktifAkademik: w.aktifAkademik
+  };
 }
 
 /* Manajemen Sesi Pengguna (Default: Tamu) */

@@ -95,8 +95,8 @@ function gambarSemua() {
   ]);
   gambarFilter('filter-gedung', 'gedung', [
     { nilai: '', teks: 'Semua' },
-    { nilai: 'A', teks: 'Gedung A' },
-    { nilai: 'B', teks: 'Gedung B' }
+    { nilai: 'A', teks: 'A' },
+    { nilai: 'B', teks: 'B' }
   ]);
   gambarUrutkan();
   gambarDaftar();

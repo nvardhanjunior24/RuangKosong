@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Daftar &amp; Jadwal Ruang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="manual.html" aria-current="page">Daftar Ruang</a>
+      <a class="btn btn-primary" href="login.html">Login Mahasiswa</a>
+      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+    </div>
+  </header>
+
+  <main class="container halaman">
+    <!-- Tampilan 1: Seluruh Daftar Ruang Prodi -->
+    <section id="view-daftar" class="halaman" style="padding-block: 0;">
+      <div>
+        <h1 class="h2">Daftar Seluruh Ruang Prodi</h1>
+        <p class="small" id="sub-tanggal">Pilih ruang untuk melihat detail fasilitas dan jadwal 2 minggu ke depan.</p>
+      </div>
+
+      <div class="layout-hasil">
+        <aside class="card filter">
+          <div class="label">Cari Nama Ruang</div>
+          <input class="input" id="input-cari-ruang" type="search" placeholder="Contoh: MI 4 atau Lab">
+          <div class="label">Gedung</div>
+          <div class="chip-wrap" id="manual-filter-gedung"></div>
+          <div class="label">Jenis</div>
+          <div class="chip-wrap" id="manual-filter-jenis"></div>
+          <div class="label">Status Sekarang</div>
+          <div class="chip-wrap" id="manual-filter-status"></div>
+        </aside>
+
+        <section>
+          <div class="bar-urut">
+            <span id="manual-jumlah">0 ruang</span>
+            <span>Klik kartu ruang untuk jadwal 14 hari ke depan</span>
+          </div>
+          <div class="grid-ruang" id="manual-grid-ruang"></div>
+          <p class="kosong-pesan" id="manual-kosong" hidden>Tidak ada ruang yang cocok dengan filter tersebut.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Tampilan 2: Detail Lengkap + Jadwal 2 Minggu ke Depan -->
+    <section id="view-detail" class="halaman" style="padding-block: 0;" hidden>
+      <nav class="breadcrumb small">
+        <a href="manual.html" id="btn-kembali-daftar">&larr; Kembali ke Daftar Ruang</a> &rsaquo; <span id="manual-bc-ruang"></span>
+      </nav>
+
+      <h1 class="h2" id="manual-judul-ruang">MI 1</h1>
+
+      <div class="layout-detail">
+        <section class="card info">
+          <h2 class="h3">Info ruang</h2>
+          <p class="small" id="manual-info-ruang"></p>
+          <p class="small" id="manual-fasilitas-ruang"></p>
+          <span class="badge badge-hijau" id="manual-badge-status">Sesuai jadwal</span>
+          <button class="btn btn-secondary" id="manual-btn-lapor" type="button">Lapor Status Ruang</button>
+        </section>
+
+        <section class="card kartu-garis">
+          <div class="bar-urut" style="margin-bottom: 4px;">
+            <h2 class="h3">Jadwal 2 Minggu ke Depan</h2>
+            <span class="small" id="rentang-tanggal"></span>
+          </div>
+          <p class="caption isi-abu">Merah = dipakai, hijau = kosong (07.00&ndash;18.00)</p>
+          <div class="daftar-14hari" id="jadwal-2minggu"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="manual-modal-lapor">
+    <h2 class="h3">Lapor Status Ruang</h2>
+    <p class="small" id="manual-lapor-sub"></p>
+    <p>Bagaimana kondisi ruang ini sekarang?</p>
+    <button class="pilihan pilihan-merah" type="button" data-pilih="dipakai">Ruang sedang dipakai</button>
+    <button class="pilihan pilihan-hijau" type="button" data-pilih="kosong">Ruang benar-benar kosong</button>
+    <div class="modal-aksi">
+      <button class="btn btn-secondary" type="button" data-tutup>Batal</button>
+      <button class="btn btn-primary" type="button" id="manual-btn-kirim" disabled>Kirim Laporan</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-tengah" id="manual-modal-terima">
+    <div class="centang" aria-hidden="true">&#10003;</div>
+    <h2 class="judul-terima">Terima kasih!</h2>
+    <p class="isi-abu">Laporanmu sudah dikirim.</p>
+    <button class="btn btn-primary" type="button" data-tutup>Tutup</button>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/manual.js" defer></script>
+</body>
+</html>

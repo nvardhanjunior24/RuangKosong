@@ -203,6 +203,44 @@ button { cursor: pointer; }
 .seg-kosong { background: var(--hijau-muda); color: var(--hijau-tua); }
 .seg-pakai { background: var(--merah-muda); color: var(--merah-tua); }
 
+/* Daftar Jadwal 2 Minggu ke Depan (manual.html) */
+.daftar-14hari {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.hari-14-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hari-14-item.is-today {
+  border-color: var(--hijau);
+  background: #FAFDF9;
+}
+
+.hari-14-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hari-14-libur {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--latar);
+  color: var(--abu);
+  font-size: 14px;
+}
+
 /* Dashboard */
 .ringkasan { gap: 24px; }
 .stat { display: flex; flex-direction: column; gap: 4px; min-height: 112px; padding: 20px; border-radius: 14px; }
