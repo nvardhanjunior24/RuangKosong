@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Detail Ruang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="hasil.html" aria-current="page">Cari Ruang</a>
+      <a class="btn btn-primary" href="login.html">Login Mahasiswa</a>
+      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+    </div>
+  </header>
+
+  <main class="container halaman">
+    <nav class="breadcrumb small"><a id="kembali" href="hasil.html">Hasil</a> &rsaquo; <span id="bc-ruang"></span></nav>
+    <h1 class="h2" id="judul-ruang">RK-101</h1>
+    <div class="layout-detail">
+      <section class="card info">
+        <h2 class="h3">Info ruang</h2>
+        <p class="small" id="info-ruang"></p>
+        <span class="badge badge-hijau" id="badge-status">Sesuai jadwal</span>
+        <button class="btn btn-secondary" id="btn-lapor" type="button">Lapor Status Ruang</button>
+      </section>
+      <section class="card kartu-garis">
+        <h2 class="h3" id="judul-jadwal">Jadwal</h2>
+        <div class="ruler" id="ruler"></div>
+        <div class="timeline" id="timeline"></div>
+        <p class="caption isi-abu">Merah = dipakai, hijau = kosong (07.00&ndash;18.00)</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="modal" id="modal-lapor">
+    <h2 class="h3">Lapor Status Ruang</h2>
+    <p class="small" id="lapor-sub"></p>
+    <p>Bagaimana kondisi ruang ini sekarang?</p>
+    <button class="pilihan pilihan-merah" type="button" data-pilih="dipakai">Ruang sedang dipakai</button>
+    <button class="pilihan pilihan-hijau" type="button" data-pilih="kosong">Ruang benar-benar kosong</button>
+    <div class="modal-aksi">
+      <button class="btn btn-secondary" type="button" data-tutup>Batal</button>
+      <button class="btn btn-primary" type="button" id="btn-kirim" disabled>Kirim Laporan</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-tengah" id="modal-terima">
+    <div class="centang" aria-hidden="true">&#10003;</div>
+    <h2 class="judul-terima">Terima kasih!</h2>
+    <p class="isi-abu">Laporanmu sudah dikirim.</p>
+    <button class="btn btn-primary" type="button" data-tutup>Tutup</button>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/detail.js" defer></script>
+</body>
+</html>

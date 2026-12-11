@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Dashboard Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="hasil.html">Cari Ruang</a>
+      <a class="btn btn-secondary" href="index.html">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container halaman">
+    <h1 class="h2">Dashboard Admin</h1>
+    <section class="ringkasan">
+      <div class="stat stat-hijau"><span class="stat-angka" id="n-kosong">0</span><span class="small">Kosong</span></div>
+      <div class="stat stat-merah"><span class="stat-angka" id="n-dipakai">0</span><span class="small">Dipakai</span></div>
+      <div class="stat stat-kuning"><span class="stat-angka" id="n-laporan">0</span><span class="small">Laporan</span></div>
+    </section>
+    <div class="layout-dash">
+      <section class="card tabel">
+        <h2 class="h3 judul-tabel">Status Ruang Sekarang</h2>
+        <div class="row row-head"><span>Ruang</span><span>Kapasitas</span><span>Status</span><span>Keterangan</span><span>Aksi</span></div>
+        <div id="baris"></div>
+      </section>
+      <section class="card laporan">
+        <h2 class="h3">Laporan Mahasiswa</h2>
+        <div id="daftar-laporan"></div>
+        <p class="small" id="laporan-kosong" hidden>Semua laporan sudah ditinjau.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="modal modal-lebar" id="modal-ubah">
+    <h2 class="h3" id="ubah-judul">Ubah Status</h2>
+    <div class="label">Status</div>
+    <div class="chip-group cols-2">
+      <button class="chip" type="button" data-status="kosong">Kosong</button>
+      <button class="chip is-active" type="button" data-status="dipakai">Dipakai</button>
+    </div>
+    <div class="label">Waktu</div>
+    <div class="chip-group cols-2">
+      <input class="input" type="time" id="ubah-mulai" value="15:00" aria-label="Jam mulai">
+      <input class="input" type="time" id="ubah-selesai" value="17:00" aria-label="Jam selesai">
+    </div>
+    <label class="label" for="ubah-ket">Keterangan</label>
+    <input class="input" id="ubah-ket" value="Kuliah pengganti">
+    <p class="small galat" id="ubah-galat" hidden>Jam selesai harus setelah jam mulai.</p>
+    <div class="modal-aksi">
+      <button class="btn btn-secondary" type="button" data-tutup>Batal</button>
+      <button class="btn btn-primary" type="button" id="btn-simpan">Simpan Perubahan</button>
+    </div>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

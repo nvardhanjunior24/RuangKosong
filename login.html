@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Masuk Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="hasil.html">Cari Ruang</a>
+      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+    </div>
+  </header>
+
+  <main class="container halaman" style="display: grid; place-items: center; min-height: calc(100vh - 140px);">
+    <section class="card" style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <h1 class="h2">Masuk Mahasiswa</h1>
+        <p class="small" style="margin-top: 4px;">Gunakan Nama Lengkap dan NIM untuk dapat melaporkan kondisi ruang secara langsung.</p>
+      </div>
+
+      <form id="form-login" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="field">
+          <label class="label" for="input-nama">Nama Lengkap</label>
+          <input class="input" id="input-nama" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label class="label" for="input-nim">NIM</label>
+          <input class="input" id="input-nim" type="text" placeholder="Contoh: 23051204001" inputmode="numeric">
+        </div>
+
+        <p class="small" id="login-galat" style="color: var(--merah-tua); font-weight: 600;" hidden>
+          Nama lengkap dan NIM wajib diisi untuk masuk sebagai mahasiswa.
+        </p>
+
+        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 4px;">
+          Masuk sebagai Mahasiswa
+        </button>
+      </form>
+
+      <div style="display: flex; align-items: center; gap: 12px; color: var(--abu); font-size: 13px;">
+        <hr style="flex: 1; border: 0; border-top: 1px solid var(--garis);">
+        <span>atau</span>
+        <hr style="flex: 1; border: 0; border-top: 1px solid var(--garis);">
+      </div>
+
+      <div>
+        <button class="btn btn-secondary" id="btn-tamu" type="button" style="width: 100%;">
+          Lanjutkan sebagai Tamu
+        </button>
+        <p class="caption" style="color: var(--abu); text-align: center; margin-top: 8px; font-weight: 400;">
+          Mode Tamu dapat mencari jadwal ruang, tetapi tidak dapat mengirim laporan status ruang.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>

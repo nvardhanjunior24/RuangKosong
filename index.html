@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html" aria-current="page">Beranda</a>
+      <a class="nav-link" href="hasil.html">Cari Ruang</a>
+      <a class="btn btn-primary" href="login.html">Login Mahasiswa</a>
+      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-teks">
+        <p class="caption teks-hijau" id="sapaan">Sekarang Rabu, 13.05</p>
+        <h1 class="h1">Cari ruang kosong tanpa baca jadwal</h1>
+        <p class="isi-abu">Pilih hari, jam, dan durasi. Aplikasi menampilkan ruang yang kosong beserta batas waktunya.</p>
+        <div class="hero-aksi">
+          <button class="btn btn-primary btn-lg" id="btn-sekarang" type="button">Kosong Sekarang</button>
+          <button class="btn btn-blue btn-lg" id="btn-manual" type="button">Cari Manual</button>
+        </div>
+      </div>
+
+      <form class="card kartu-cari" id="form-cari">
+        <div class="label">Hari</div>
+        <div class="chip-group cols-5" id="grup-hari"></div>
+        <div class="label">Jam mulai</div>
+        <div class="chip-group cols-5" id="grup-jam"></div>
+        <div class="label">Durasi</div>
+        <div class="chip-group cols-3" id="grup-durasi"></div>
+        <button class="btn btn-primary" type="submit">Cari Ruang</button>
+      </form>
+    </section>
+
+    <section class="fitur">
+      <article class="card">
+        <h2 class="h3">Cepat</h2>
+        <p class="small">Hasil muncul seketika, tanpa membuka jadwal satu per satu.</p>
+      </article>
+      <article class="card">
+        <h2 class="h3">Akurat</h2>
+        <p class="small">Bentrok jadwal dihitung algoritma, bukan dibaca manual.</p>
+      </article>
+      <article class="card">
+        <h2 class="h3">Garis waktu</h2>
+        <p class="small">Lihat ruang kosong sampai pukul berapa dalam sekali pandang.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/beranda.js" defer></script>
+</body>
+</html>

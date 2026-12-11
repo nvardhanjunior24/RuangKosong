@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Masuk Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="hasil.html">Cari Ruang</a>
+      <a class="btn btn-secondary" href="index.html">Kembali</a>
+    </div>
+  </header>
+
+  <main class="container halaman" style="display: grid; place-items: center; min-height: calc(100vh - 140px);">
+    <section class="card" style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <h1 class="h2">Masuk Admin</h1>
+        <p class="small" style="margin-top: 4px;">
+          Masuk untuk mengelola status ruang dan meninjau laporan mahasiswa.
+        </p>
+      </div>
+
+      <form id="form-admin-login" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="field">
+          <label class="label" for="admin-username">Username Admin</label>
+          <input class="input" id="admin-username" type="text" placeholder="Contoh: admin" autocomplete="username">
+        </div>
+
+        <div class="field">
+          <label class="label" for="admin-password">Kata Sandi</label>
+          <input class="input" id="admin-password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+        </div>
+
+        <p class="small" id="admin-galat" style="color: var(--merah-tua); font-weight: 600;" hidden>
+          Username atau kata sandi admin tidak sesuai.
+        </p>
+
+        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 4px;">
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div style="border-top: 1px solid var(--garis); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+        <span class="caption" style="color: var(--abu); font-weight: 400;">Demo: <code>admin</code> / <code>admin123</code></span>
+        <a class="small" href="index.html" style="text-decoration: underline;">Ke Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/admin-login.js" defer></script>
+</body>
+</html>

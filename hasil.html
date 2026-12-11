@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuangKosong | Hasil Pencarian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">RuangKosong</a>
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="hasil.html" aria-current="page">Cari Ruang</a>
+      <a class="btn btn-primary" href="login.html">Login Mahasiswa</a>
+      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+    </div>
+  </header>
+
+  <main class="container halaman">
+    <h1 class="h2" id="judul">Hasil</h1>
+    <div class="layout-hasil">
+      <aside class="card filter">
+        <div class="label">Kapasitas</div>
+        <div class="chip-wrap" id="filter-kapasitas"></div>
+        <div class="label">Jenis</div>
+        <div class="chip-wrap" id="filter-jenis"></div>
+      </aside>
+      <section>
+        <div class="bar-urut">
+          <span id="jumlah">0 ruang kosong</span>
+          <span>Urutkan: <strong>Kosong terlama</strong></span>
+        </div>
+        <div class="grid-ruang" id="daftar"></div>
+        <p class="kosong-pesan" id="pesan-kosong" hidden>Belum ada ruang kosong. Coba perpendek durasi atau ganti jam mulai.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/hasil.js" defer></script>
+</body>
+</html>
