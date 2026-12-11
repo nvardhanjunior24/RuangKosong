@@ -180,11 +180,6 @@ function kembaliKeDaftar(dorongHistory = true) {
 function renderDaftarRuang() {
   const infoSistem = infoWaktuSistem();
 
-  // Jika di luar jam akademik, reset filter statusSekarang ke '' agar daftar tidak kosong secara keliru
-  if (!infoSistem.aktifAkademik && filterManual.statusSekarang) {
-    filterManual.statusSekarang = '';
-  }
-
   renderChipManual('manual-filter-gedung', 'gedung', [
     { nilai: '', teks: 'Semua' },
     { nilai: 'A', teks: 'A' },
@@ -197,8 +192,8 @@ function renderDaftarRuang() {
   ]);
   renderChipManual('manual-filter-status', 'statusSekarang', [
     { nilai: '', teks: 'Semua' },
-    { nilai: 'kosong', teks: 'Kosong', disabled: !infoSistem.aktifAkademik },
-    { nilai: 'dipakai', teks: 'Tidak kosong', disabled: !infoSistem.aktifAkademik }
+    { nilai: 'kosong', teks: 'Kosong' },
+    { nilai: 'dipakai', teks: 'Dipakai' }
   ]);
   renderUrutkanManual();
 
@@ -215,15 +210,19 @@ function renderDaftarRuang() {
     })
     .map(r => {
       if (!infoSistem.aktifAkademik) {
-        return { ...r, stSekarang: null };
+        return { ...r, stSekarang: { kosong: false, sampai: null, luarJadwal: true } };
       }
       const st = statusSekarang(indexRuang, r.id, infoSistem.indeksHariKerja, infoSistem.menitAsli);
-      return { ...r, stSekarang: st };
+      return { ...r, stSekarang: { ...st, luarJadwal: false } };
     })
     .filter(r => {
-      if (!filterManual.statusSekarang || !r.stSekarang) return true;
-      if (filterManual.statusSekarang === 'kosong') return r.stSekarang.kosong;
-      if (filterManual.statusSekarang === 'dipakai') return !r.stSekarang.kosong;
+      if (!filterManual.statusSekarang) return true;
+      if (filterManual.statusSekarang === 'kosong') {
+        return !r.stSekarang.luarJadwal && r.stSekarang.kosong;
+      }
+      if (filterManual.statusSekarang === 'dipakai') {
+        return !r.stSekarang.luarJadwal && !r.stSekarang.kosong;
+      }
       return true;
     });
 
@@ -253,12 +252,12 @@ function renderDaftarRuang() {
     kartu.type = 'button';
 
     let badgeStatus;
-    if (!r.stSekarang) {
+    if (r.stSekarang.luarJadwal) {
       badgeStatus = buatEl('span', 'badge badge-netral', 'Di luar jam kuliah');
     } else if (r.stSekarang.kosong) {
       badgeStatus = buatEl('span', 'badge badge-hijau', `Kosong s.d. ${format(r.stSekarang.sampai)}`);
     } else {
-      badgeStatus = buatEl('span', 'badge badge-merah', `Tidak kosong s.d. ${format(r.stSekarang.sampai)}`);
+      badgeStatus = buatEl('span', 'badge badge-merah', `Dipakai s.d. ${format(r.stSekarang.sampai)}`);
     }
 
     kartu.append(

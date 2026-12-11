@@ -7,9 +7,9 @@ const RUANG = [
   { id: 'MI 7', gedung: 'A', kapasitas: 30, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan' },
 
   // Gedung B - Kelas MI lainnya & Ruang Lab (Kapasitas 40)
-  { id: 'MI 1', gedung: 'B', kapasitas: 40, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
-  { id: 'MI 2', gedung: 'B', kapasitas: 40, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
-  { id: 'MI 3', gedung: 'B', kapasitas: 40, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
+  { id: 'MI 1', gedung: 'B', kapasitas: 30, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
+  { id: 'MI 2', gedung: 'B', kapasitas: 30, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
+  { id: 'MI 3', gedung: 'B', kapasitas: 30, jenis: 'Kelas', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
   { id: 'Lab Komputasi', gedung: 'B', kapasitas: 40, jenis: 'Lab', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
   { id: 'Lab Jaringan',  gedung: 'B', kapasitas: 40, jenis: 'Lab', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
   { id: 'Lab Multimedia', gedung: 'B', kapasitas: 40, jenis: 'Lab', fasilitas: 'AC, Proyektor, Colokan, Komputer' },
