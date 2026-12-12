@@ -2,6 +2,12 @@
 const sesiAdmin = simpan.baca('rk_admin', null);
 if (!sesiAdmin || !sesiAdmin.login) {
   location.replace('admin-login.html');
+} else {
+  simpan.tulis('rk_user', {
+    peran: 'admin',
+    nama: sesiAdmin.nama || 'Admin Akademik',
+    nim: null
+  });
 }
 
 /* Bersihkan sesi admin saat klik tombol Keluar di navbar */

@@ -1,32 +1,47 @@
-/* Jika sudah login sebagai admin, langsung arahkan ke dashboard.html */
-const sesiAdmin = simpan.baca('rk_admin', null);
-if (sesiAdmin && sesiAdmin.login) {
-  location.href = 'dashboard.html';
-}
-
 document.getElementById('form-admin-login').addEventListener('submit', (e) => {
   e.preventDefault();
+  const username = document.getElementById('input-admin-user').value.trim();
+  const password = document.getElementById('input-admin-pass').value;
+  const elGalat = document.getElementById('admin-login-galat');
 
-  const username = document.getElementById('admin-username').value.trim();
-  const password = document.getElementById('admin-password').value;
-  const elGalat = document.getElementById('admin-galat');
+  if (!username || !password) {
+    elGalat.textContent = 'Username dan password wajib diisi.';
+    elGalat.hidden = false;
+    return;
+  }
 
-  // Cocokkan dengan daftar ADMIN di data.js
-  const adminValid = ADMIN.find(
-    a => a.username === username && a.password === password
+  const daftarAdmin = typeof ADMIN !== 'undefined' ? ADMIN : [];
+  const adminValid = daftarAdmin.find(
+    a => a.username.toLowerCase() === username.toLowerCase() && a.password === password
   );
 
-  if (adminValid) {
-    elGalat.hidden = true;
-    simpan.tulis('rk_admin', {
-      login: true,
-      username: adminValid.username,
-      nama: adminValid.nama,
-      jabatan: adminValid.jabatan,
-      waktuMasuk: Date.now()
-    });
-    location.href = 'dashboard.html';
-  } else {
+  if (!adminValid) {
+    elGalat.textContent = 'Username atau password admin salah.';
     elGalat.hidden = false;
+    return;
   }
+
+  elGalat.hidden = true;
+  simpan.tulis('rk_admin', {
+    login: true,
+    username: adminValid.username,
+    nama: adminValid.nama,
+    jabatan: adminValid.jabatan
+  });
+  simpan.tulis('rk_user', {
+    peran: 'admin',
+    nama: adminValid.nama || 'Admin',
+    nim: null
+  });
+  location.replace('dashboard.html');
+});
+
+document.getElementById('btn-kembali-tamu').addEventListener('click', () => {
+  try {
+    localStorage.removeItem('rk_admin');
+  } catch {
+    /* abaikan */
+  }
+  simpan.tulis('rk_user', { peran: 'tamu', nama: 'Tamu', nim: null });
+  location.href = 'index.html';
 });

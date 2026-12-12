@@ -15,42 +15,41 @@
       <a class="nav-link" href="index.html">Beranda</a>
       <a class="nav-link" href="manual.html">Daftar Ruang</a>
       <a class="btn btn-primary" href="login.html">Login Mahasiswa</a>
-      <a class="btn btn-secondary" href="dashboard.html">Masuk Admin</a>
+      <a class="btn btn-secondary" href="admin-login.html" aria-current="page">Masuk Admin</a>
     </div>
   </header>
 
   <main class="container halaman" style="display: grid; place-items: center; min-height: calc(100vh - 140px);">
-    <section class="card" style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px;">
+    <section class="card" style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px;">
       <div>
         <h1 class="h2">Masuk Admin</h1>
-        <p class="small" style="margin-top: 4px;">
-          Masuk untuk mengelola status ruang dan meninjau laporan mahasiswa.
-        </p>
+        <p class="small" style="margin-top: 4px;">Masukkan username dan password admin untuk membuka Dashboard Admin.</p>
       </div>
 
       <form id="form-admin-login" style="display: flex; flex-direction: column; gap: 14px;">
         <div class="field">
-          <label class="label" for="admin-username">Username Admin</label>
-          <input class="input" id="admin-username" type="text" placeholder="Contoh: admin" autocomplete="username">
+          <label class="label" for="input-admin-user">Username</label>
+          <input class="input" id="input-admin-user" type="text" placeholder="Contoh: admin" autocomplete="username">
         </div>
 
         <div class="field">
-          <label class="label" for="admin-password">Kata Sandi</label>
-          <input class="input" id="admin-password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+          <label class="label" for="input-admin-pass">Password</label>
+          <input class="input" id="input-admin-pass" type="password" placeholder="Masukkan password" autocomplete="current-password">
         </div>
 
-        <p class="small" id="admin-galat" style="color: var(--merah-tua); font-weight: 600;" hidden>
-          Username atau kata sandi admin tidak sesuai.
+        <p class="small" id="admin-login-galat" style="color: var(--merah-tua); font-weight: 600;" hidden>
+          Username atau password admin tidak valid.
         </p>
 
         <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 4px;">
-          Masuk ke Dashboard
+          Masuk sebagai Admin
         </button>
       </form>
 
-      <div style="border-top: 1px solid var(--garis); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-        <span class="caption" style="color: var(--abu); font-weight: 400;">Demo: <code>admin</code> / <code>admin123</code></span>
-        <a class="small" href="index.html" style="text-decoration: underline;">Ke Beranda</a>
+      <div>
+        <button class="btn btn-secondary" id="btn-kembali-tamu" type="button" style="width: 100%;">
+          Kembali ke Mode Tamu
+        </button>
       </div>
     </section>
   </main>
