@@ -268,16 +268,38 @@ const JADWAL = [
 
 /* Daftar akun Mahasiswa yang terdaftar (untuk validasi login.html) */
 const MAHASISWA = [
-  { nim: '23051204001', nama: 'Budi Santoso', prodi: 'Teknik Informatika' },
-  { nim: '23051204002', nama: 'Siti Aminah', prodi: 'Sistem Informasi' },
-  { nim: '23051204003', nama: 'Andi Pratama', prodi: 'Teknik Informatika' },
-  { nim: '23051204004', nama: 'Dewi Lestari', prodi: 'Pendidikan Teknologi Informasi' },
-  { nim: '23051204005', nama: 'Rizky Ramadhan', prodi: 'Sistem Informasi' },
-  { nim: "263107030073", nama: "Rifkil Maulana Ardana", prodi: "Manajemen Informatika"}
+  { nim: '263107030001', nama: 'Abdul Halim Naufal Zaki', prodi: 'Manajemen Informatika' },
+  { nim: '263107030103', nama: 'Adrio Gusna Prayoga', prodi: 'Manajemen Informatika' },
+  { nim: '263107030024', nama: 'Ahmad Soliqin Afandi', prodi: 'Manajemen Informatika' },
+  { nim: '263107030034', nama: 'Alinsky Oliviyani', prodi: 'Manajemen Informatika' },
+  { nim: '263107030035', nama: 'Alvareza Nadito Fahlevi', prodi: 'Manajemen Informatika' },
+  { nim: '263107030054', nama: 'Azeema Fulvian Putradyo', prodi: 'Manajemen Informatika' },
+  { nim: '263107030124', nama: 'Dava Rizki Amanda Putra', prodi: 'Manajemen Informatika' },
+  { nim: '263107030047', nama: 'Defia Putri Ernysta Savvya Nanda', prodi: 'Manajemen Informatika' },
+  { nim: '263107030089', nama: 'Dzakya Rahma Arheansyah', prodi: 'Manajemen Informatika' },
+  { nim: '263107030061', nama: 'Eka Pasa Romadhon', prodi: 'Manajemen Informatika' },
+  { nim: '263107030029', nama: 'Fera Agustina', prodi: 'Manajemen Informatika' },
+  { nim: '263107030037', nama: 'Hanna Ghalia Sasmitha', prodi: 'Manajemen Informatika' },
+  { nim: '263107030084', nama: 'Ilham Alfa Wiga Inova', prodi: 'Manajemen Informatika' },
+  { nim: '263107030132', nama: 'Khalila Hardiyanti Ramadhani', prodi: 'Manajemen Informatika' },
+  { nim: '263107030052', nama: 'Maria Meisa Orleans Da Luz', prodi: 'Manajemen Informatika' },
+  { nim: '263107030059', nama: 'Meilina Aulia Saraswati', prodi: 'Manajemen Informatika' },
+  { nim: '263107030004', nama: 'Muhamad Eri Mukti', prodi: 'Manajemen Informatika' },
+  { nim: '263107030140', nama: 'Muhammad Gilbran Adam Fachrezi', prodi: 'Manajemen Informatika' },
+  { nim: '263107030081', nama: 'Muhammad Naufal Febriananda Ash Shidiqi', prodi: 'Manajemen Informatika' },
+  { nim: '263107030133', nama: 'Nadin Rahmasya Putri', prodi: 'Manajemen Informatika' },
+  { nim: '263107030118', nama: 'Nalendra Putra', prodi: 'Manajemen Informatika' },
+  { nim: '263107030073', nama: 'Rifkil Maulana Ardana', prodi: 'Manajemen Informatika' },
+  { nim: '263107030080', nama: 'Roy Tamahena Nugroho', prodi: 'Manajemen Informatika' },
+  { nim: '263107030013', nama: 'Safira Kusuma Ramadhani', prodi: 'Manajemen Informatika' },
+  { nim: '263107030138', nama: 'Satrio Umbara Pratama', prodi: 'Manajemen Informatika' },
+  { nim: '263107030064', nama: 'Siti Adista Fitriansyah', prodi: 'Manajemen Informatika' },
+  { nim: '263107030107', nama: 'Valentina Alexgra Clarissa Felany', prodi: 'Manajemen Informatika' },
+  { nim: '263107030117', nama: 'Yardan Zachary Putra', prodi: 'Manajemen Informatika' }
 ];
 
 /* Daftar akun Admin yang terdaftar (untuk validasi admin-login.html) */
 const ADMIN = [
-  { username: 'admin', password: '123', nama: 'Admin Akademik', jabatan: 'Staf Tata Usaha' },
-  { username: 'sarpras', password: '123', nama: 'Operator Sarpras', jabatan: 'Koordinator Gedung' }
+  { username: 'rifkil', password: 'rifkil123', nama: 'Admin Mahasiswa', jabatan: 'Mahasiswa' },
+  { username: 'admin', password: '123', nama: 'Admin Akademik', jabatan: 'Koordinator Kemahasiswaan' }
 ];
